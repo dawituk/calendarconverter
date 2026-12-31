@@ -75,6 +75,13 @@ Read more on [how each calendar is calculated and tested](https://www.calendarco
 
 Found a wrong date? Please open an issue with the date, the answer you expected and your source.
 
+## Author and related tools
+
+Made by [Dawit](https://dawit.co.uk), a web developer in London.
+
+- [CalendarConverter.net](https://www.calendarconverter.net/) converts dates in all six calendars, using this engine.
+- This package does not cover the Ethiopian calendar. For that, use this [Ethiopian calendar converter](https://www.ethiopiancalendar.net/converter).
+
 ## Licence
 
 MIT

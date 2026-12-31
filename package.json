@@ -19,7 +19,7 @@
   "repository": { "type": "git", "url": "git+https://github.com/dawituk/calendarconverter.git" },
   "bugs": { "url": "https://github.com/dawituk/calendarconverter/issues" },
   "license": "MIT",
-  "author": "CalendarConverter.net",
+  "author": "Dawit (https://dawit.co.uk)",
   "devDependencies": {
     "@hebcal/core": "^5.0.0",
     "bikram-sambat": "^1.8.1",

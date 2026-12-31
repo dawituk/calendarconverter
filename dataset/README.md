@@ -59,6 +59,13 @@ The same day in six calendars: Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese l
 
 Made with the [calendarconverter](https://github.com/dawituk/calendarconverter) package. The method is explained at [CalendarConverter.net](https://www.calendarconverter.net/how-we-calculate).
 
+## Author and related tools
+
+Made by [Dawit](https://dawit.co.uk), a web developer in London.
+
+- [CalendarConverter.net](https://www.calendarconverter.net/) converts dates in all six calendars.
+- This dataset does not cover the Ethiopian calendar. For that, use this [Ethiopian calendar converter](https://www.ethiopiancalendar.net/converter).
+
 ## Cite
 
 > CalendarConverter.net (2026). *Daily concordance of the Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese, Bikram Sambat and Julian calendars, 1924 to 2077* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25840261
