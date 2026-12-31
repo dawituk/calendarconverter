@@ -46,7 +46,7 @@ An impossible date, such as 30 February, throws a `RangeError`. If the date is r
 | Gregorian, Julian | 1000 to 2999 | Leap-year rules |
 | Hijri | 1343 to 1500 AH (1924 to 2077) | Umm al-Qura month lengths |
 | Hebrew | 4762 to 6758 | The fixed rules of the calendar |
-| Ethiopian | 1000 to 2991 EC | Twelve 30-day months, then Pagume ([how the Ethiopian calendar works](https://www.ethiopiancalendar.net/how-the-ethiopian-calendar-works)) |
+| Ethiopian | 1000 to 2991 EC | Twelve 30-day months, then Pagume |
 | Nepali | 2001 to 2090 BS (1944 to 2034) | Table of month lengths |
 | Chinese lunar | 1924 to 2077 | Table of months and leap months |
 
@@ -83,7 +83,7 @@ Found a wrong date? Please open an issue with the date, the answer you expected 
 Made by [Dawit](https://dawit.co.uk), a web developer in London.
 
 - [CalendarConverter.net](https://www.calendarconverter.net/) converts Gregorian, Hijri, Hebrew, Chinese, Nepali and Julian dates online.
-- For Ethiopian dates online, use this [Ethiopian calendar converter](https://www.ethiopiancalendar.net/converter).
+- If you only have one Ethiopian date to check, you can [convert it in your browser](https://www.ethiopiancalendar.net/converter).
 
 ## Licence
 

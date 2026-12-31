@@ -33,7 +33,7 @@ The same day in seven calendars: Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopi
 | `julian_day_number` | The running day count used in astronomy |
 | `hijri_year`, `hijri_month`, `hijri_day` | Month 1 is Muharram |
 | `hebrew_year`, `hebrew_month_name`, `hebrew_day` | Leap years have Adar I and Adar II |
-| `ethiopian_year`, `ethiopian_month`, `ethiopian_day` | Month 1 is Meskerem and month 13 is Pagume. See the [Ethiopian months](https://www.ethiopiancalendar.net/ethiopian-months) |
+| `ethiopian_year`, `ethiopian_month`, `ethiopian_day` | Month 1 is Meskerem and month 13 is Pagume. |
 | `chinese_year`, `chinese_month`, `chinese_day` | The year is the Gregorian year in which that lunar year began |
 | `chinese_leap_month` | `true` in a leap month, which repeats the number of the month before |
 | `nepali_year`, `nepali_month`, `nepali_day` | Month 1 is Baishakh. Blank before 13 April 1944 and after 13 April 2034 |
@@ -67,7 +67,7 @@ Made with the [calendarconverter](https://github.com/dawituk/calendarconverter) 
 Made by [Dawit](https://dawit.co.uk), a web developer in London.
 
 - [CalendarConverter.net](https://www.calendarconverter.net/) converts Gregorian, Hijri, Hebrew, Chinese, Nepali and Julian dates online.
-- [EthiopianCalendar.net](https://www.ethiopiancalendar.net/converter) converts single dates between the Ethiopian and Gregorian calendars.
+- [EthiopianCalendar.net](https://www.ethiopiancalendar.net/) shows today's date in the Ethiopian calendar.
 
 ## Cite
 
