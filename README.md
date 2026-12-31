@@ -60,6 +60,10 @@ An impossible date, such as 30 February, throws a `RangeError`. If the date is r
 
 `npm run verify` repeats the Hebrew, Chinese and Nepali library checks.
 
+## Dataset
+
+The same day in all six calendars, for 55,991 days from 1924 to 2077, is on Zenodo: [doi:10.5281/zenodo.25840261](https://doi.org/10.5281/zenodo.25840261).
+
 ## Known limits
 
 - **Hijri** dates follow the Saudi civil calendar. Where months begin with a local sighting of the moon, the date may differ by a day.

@@ -59,4 +59,8 @@ The same day in six calendars: Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese l
 
 Made with the [calendarconverter](https://github.com/dawituk/calendarconverter) package. The method is explained at [CalendarConverter.net](https://www.calendarconverter.net/how-we-calculate).
 
+## Cite
+
+> CalendarConverter.net (2026). *Daily concordance of the Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese, Bikram Sambat and Julian calendars, 1924 to 2077* (Version 1.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25840261
+
 Licence: CC BY 4.0.
