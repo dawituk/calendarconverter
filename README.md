@@ -7,7 +7,7 @@ This is the date engine behind [CalendarConverter.net](https://www.calendarconve
 ## Install
 
 ```sh
-npm install calendarconverter
+npm install @dawituk/calendarconverter
 ```
 
 It is an ES module and works in Node 18 or later and in modern browsers.
@@ -15,7 +15,7 @@ It is an ES module and works in Node 18 or later and in modern browsers.
 ## Use
 
 ```js
-import { convert, convertAll } from 'calendarconverter';
+import { convert, convertAll } from '@dawituk/calendarconverter';
 
 convert({ calendar: 'gregorian', year: 1990, month: 5, day: 15 }, 'hijri');
 // { calendar: 'hijri', year: 1410, month: 10, monthName: 'Shawwal', day: 20, leapMonth: false }
