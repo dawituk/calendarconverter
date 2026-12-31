@@ -1,4 +1,4 @@
-# calendarconverter
+# Calendar Converter
 
 Convert one day between six calendars in JavaScript: Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
 
