@@ -1,0 +1,76 @@
+# calendarconverter
+
+Convert one day between six calendars in JavaScript: Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
+
+This is the date engine behind [CalendarConverter.net](https://www.calendarconverter.net/), rewritten to be easy to read.
+
+## Install
+
+```sh
+npm install calendarconverter
+```
+
+It is an ES module and works in Node 18 or later and in modern browsers.
+
+## Use
+
+```js
+import { convert, convertAll } from 'calendarconverter';
+
+convert({ calendar: 'gregorian', year: 1990, month: 5, day: 15 }, 'hijri');
+// { calendar: 'hijri', year: 1410, month: 10, monthName: 'Shawwal', day: 20, leapMonth: false }
+
+const all = convertAll({ calendar: 'hijri', year: 1448, month: 'Ramadan', day: 1 });
+all.gregorian; // 8 February 2027
+all.chinese;   // day 3 of month 1, two days after Lunar New Year
+```
+
+| Function | What it does |
+|---|---|
+| `convert(date, to)` | Converts to one calendar |
+| `convertAll(date)` | Converts to all six |
+| `monthsInYear(calendar, year)` | Lists the months of a year and their lengths |
+| `yearRange(calendar)` | Gives the first and last year supported |
+| `toDayNumber(date)`, `fromDayNumber(calendar, n)` | Work with whole days since 1 January 1970 |
+| `weekday(n)`, `julianDayNumber(n)` | Read a day number as a weekday or Julian Day Number |
+
+An impossible date, such as 30 February, throws a `RangeError`. If the date is real but the target calendar does not cover it, the result is `null`.
+
+**Month numbers.** You can pass a number or an English name. Hebrew months count from Tishrei, so in a leap year Adar I is 6 and Adar II is 7. For a Chinese leap month, add `leapMonth: true`.
+
+## Ranges
+
+| Calendar | Years | Method |
+|---|---|---|
+| Gregorian, Julian | 1000 to 2999 | Leap-year rules |
+| Hijri | 1343 to 1500 AH (1924 to 2077) | Umm al-Qura month lengths |
+| Hebrew | 4762 to 6758 | The fixed rules of the calendar |
+| Nepali | 2001 to 2090 BS (1944 to 2034) | Table of month lengths |
+| Chinese lunar | 1924 to 2077 | Table of months and leap months |
+
+## How it was checked
+
+| Calendar | Compared with | Days | Differences |
+|---|---|---|---|
+| Hijri | hijridate (Python) | 55,991 | 0 |
+| Hebrew | @hebcal/core | 55,991 | 0 |
+| Chinese | lunar-javascript | 55,991 | 0 |
+| Chinese | Hong Kong Observatory tables | 56,214 | 30 |
+| Nepali | bikram-sambat | 32,873 | 0 |
+
+`npm run verify` repeats the Hebrew, Chinese and Nepali library checks.
+
+## Known limits
+
+- **Hijri** dates follow the Saudi civil calendar. Where months begin with a local sighting of the moon, the date may differ by a day.
+- **Nepali** dates are provisional from 14 April 2027 (1 Baishakh 2084). Nepal confirms each year when it publishes that year's calendar, and at least one other library already gives different dates from June 2027.
+- **Chinese** dates differ from the Hong Kong Observatory from 28 September to 27 October 2057, when a new moon falls very close to midnight.
+- **Sunset.** Hebrew and Islamic days begin in the evening. This package converts the daytime date, so add a day for an event after sunset.
+
+Read more on [how each calendar is calculated and tested](https://www.calendarconverter.net/how-we-calculate).
+
+Found a wrong date? Please open an issue with the date, the answer you expected and your source.
+
+## Licence
+
+MIT
