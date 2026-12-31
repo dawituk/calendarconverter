@@ -1,8 +1,8 @@
 # Calendar Converter
 
-Convert one day between six calendars in JavaScript: Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
+Convert dates between seven calendars in JavaScript: Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
 
-This is the date engine behind [CalendarConverter.net](https://www.calendarconverter.net/), rewritten to be easy to read.
+This is the date engine behind [CalendarConverter.net](https://www.calendarconverter.net/), rewritten to be easy to read, with the Ethiopian calendar added.
 
 ## Install
 
@@ -22,13 +22,14 @@ convert({ calendar: 'gregorian', year: 1990, month: 5, day: 15 }, 'hijri');
 
 const all = convertAll({ calendar: 'hijri', year: 1448, month: 'Ramadan', day: 1 });
 all.gregorian; // 8 February 2027
+all.ethiopian; // 1 Yekatit 2019
 all.chinese;   // day 3 of month 1, two days after Lunar New Year
 ```
 
 | Function | What it does |
 |---|---|
 | `convert(date, to)` | Converts to one calendar |
-| `convertAll(date)` | Converts to all six |
+| `convertAll(date)` | Converts to every calendar |
 | `monthsInYear(calendar, year)` | Lists the months of a year and their lengths |
 | `yearRange(calendar)` | Gives the first and last year supported |
 | `toDayNumber(date)`, `fromDayNumber(calendar, n)` | Work with whole days since 1 January 1970 |
@@ -45,6 +46,7 @@ An impossible date, such as 30 February, throws a `RangeError`. If the date is r
 | Gregorian, Julian | 1000 to 2999 | Leap-year rules |
 | Hijri | 1343 to 1500 AH (1924 to 2077) | Umm al-Qura month lengths |
 | Hebrew | 4762 to 6758 | The fixed rules of the calendar |
+| Ethiopian | 1000 to 2991 EC | Twelve 30-day months, then Pagume ([how the Ethiopian calendar works](https://www.ethiopiancalendar.net/how-the-ethiopian-calendar-works)) |
 | Nepali | 2001 to 2090 BS (1944 to 2034) | Table of month lengths |
 | Chinese lunar | 1924 to 2077 | Table of months and leap months |
 
@@ -54,15 +56,16 @@ An impossible date, such as 30 February, throws a `RangeError`. If the date is r
 |---|---|---|---|
 | Hijri | hijridate (Python) | 55,991 | 0 |
 | Hebrew | @hebcal/core | 55,991 | 0 |
+| Ethiopian | ICU, through JavaScript's `Intl` | 727,577 | 0 |
 | Chinese | lunar-javascript | 55,991 | 0 |
 | Chinese | Hong Kong Observatory tables | 56,214 | 30 |
 | Nepali | bikram-sambat | 32,873 | 0 |
 
-`npm run verify` repeats the Hebrew, Chinese and Nepali library checks.
+`npm run verify` repeats the Hebrew, Ethiopian, Chinese and Nepali library checks.
 
 ## Dataset
 
-The same day in all six calendars, for 55,991 days from 1924 to 2077, is on Zenodo: [doi:10.5281/zenodo.25840261](https://doi.org/10.5281/zenodo.25840261).
+The same day in every calendar, for 55,991 days from 1924 to 2077, is on [Zenodo](https://doi.org/10.5281/zenodo.25840260).
 
 ## Known limits
 
@@ -79,8 +82,8 @@ Found a wrong date? Please open an issue with the date, the answer you expected 
 
 Made by [Dawit](https://dawit.co.uk), a web developer in London.
 
-- [CalendarConverter.net](https://www.calendarconverter.net/) converts dates in all six calendars, using this engine.
-- This package does not cover the Ethiopian calendar. For that, use this [Ethiopian calendar converter](https://www.ethiopiancalendar.net/converter).
+- [CalendarConverter.net](https://www.calendarconverter.net/) converts Gregorian, Hijri, Hebrew, Chinese, Nepali and Julian dates online.
+- For Ethiopian dates online, use this [Ethiopian calendar converter](https://www.ethiopiancalendar.net/converter).
 
 ## Licence
 

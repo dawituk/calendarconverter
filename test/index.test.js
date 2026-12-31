@@ -37,6 +37,17 @@ test('every month converts there and back', () => {
   }
 });
 
+test('Ethiopian dates', () => {
+  const rows = [
+    [g(2026, 12, 31), '22 Tahsas 2019'],
+    [g(2022, 3, 25), '16 Megabit 2014'],
+    [g(2007, 9, 12), '1 Meskerem 2000'],
+    [g(2023, 9, 11), '6 Pagume 2015'],
+  ];
+  for (const [date, expected] of rows) assert.equal(text(convert(date, 'ethiopian')), expected);
+  assert.throws(() => toDayNumber({ calendar: 'ethiopian', year: 2016, month: 13, day: 6 }), RangeError);
+});
+
 test('month names and leap months', () => {
   assert.equal(text(convert({ calendar: 'hijri', year: 1448, month: 'Ramadan', day: 1 }, 'gregorian')), '8 February 2027');
   const regular = toDayNumber({ calendar: 'chinese', year: 2033, month: 11, day: 1 });

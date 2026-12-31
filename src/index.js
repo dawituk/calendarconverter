@@ -10,6 +10,7 @@ const JDN_OF_1970 = 2440588;
 
 const GREGORIAN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const HIJRI_MONTHS = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Thani', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qidah', 'Dhu al-Hijjah'];
+const ETHIOPIAN_MONTHS = ['Meskerem', 'Tikimt', 'Hidar', 'Tahsas', 'Tir', 'Yekatit', 'Megabit', 'Miyazya', 'Ginbot', 'Sene', 'Hamle', 'Nehase', 'Pagume'];
 const NEPALI_MONTHS = ['Baishakh', 'Jestha', 'Ashadh', 'Shrawan', 'Bhadra', 'Ashwin', 'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra'];
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -19,6 +20,16 @@ const totalDays = (months) => months.reduce((sum, month) => sum + month.days, 0)
 
 function solarMonths(isLeapYear) {
   return makeMonths(GREGORIAN_MONTHS, [31, isLeapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]);
+}
+
+/** Twelve months of 30 days, then Pagume with 5 days, or 6 in the year before a year that divides by 4. */
+function ethiopianMonths(year) {
+  return makeMonths(ETHIOPIAN_MONTHS, ETHIOPIAN_MONTHS.map((_, i) => (i < 12 ? 30 : year % 4 === 3 ? 6 : 5)));
+}
+
+/** 1 Meskerem of year 1 was 29 August 8 AD in the Julian calendar, Julian Day Number 1724221. */
+function ethiopianYearStart(year) {
+  return 1724221 - JDN_OF_1970 + 365 * (year - 1) + Math.floor(year / 4);
 }
 
 function hijriMonths(year) {
@@ -92,11 +103,12 @@ const CALENDARS = {
   },
   hijri: { first: 1343, last: 1500, start: tableStarts(1343, 1500, gregorianDay(1924, 8, 1), hijriMonths), months: hijriMonths },
   hebrew: { first: 4762, last: 6758, start: hebrewYearStart, months: hebrewMonths },
+  ethiopian: { first: 1000, last: 2991, start: ethiopianYearStart, months: ethiopianMonths },
   nepali: { first: 2001, last: 2090, start: tableStarts(2001, 2090, gregorianDay(1944, 4, 13), nepaliMonths), months: nepaliMonths },
   chinese: { first: 1924, last: 2077, start: tableStarts(1924, 2077, gregorianDay(1924, 2, 5), chineseMonths), months: chineseMonths },
 };
 
-/** The six calendar names. */
+/** The calendar names. */
 export const calendars = Object.freeze(Object.keys(CALENDARS));
 
 function getCalendar(name) {
@@ -151,7 +163,7 @@ export function convert(date, to) {
   return fromDayNumber(to, toDayNumber(date));
 }
 
-/** Convert a date to all six calendars at once. */
+/** Convert a date to every calendar at once. */
 export function convertAll(date) {
   const dayNumber = toDayNumber(date);
   return Object.fromEntries(calendars.map((name) => [name, fromDayNumber(name, dayNumber)]));

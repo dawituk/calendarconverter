@@ -8,6 +8,8 @@ const SPELLING = { "Sh'vat": 'Shevat', Iyyar: 'Iyar', Tamuz: 'Tammuz' };
 const day = (year, month, dayOfMonth) => toDayNumber({ calendar: 'gregorian', year, month, day: dayOfMonth });
 const pad = (n) => String(n).padStart(2, '0');
 
+const ethiopic = new Intl.DateTimeFormat('en-u-ca-ethiopic', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' });
+
 const checks = {
   hebrew: [day(1924, 8, 1), day(2077, 11, 16), ({ year, month, day }) => {
     const date = new HDate(new Date(year, month - 1, day));
@@ -17,6 +19,10 @@ const checks = {
     const date = lunar.Solar.fromYmd(year, month, day).getLunar();
     const number = date.getMonth(); // negative in a leap month
     return [date.getYear(), number < 0 ? `Leap month ${-number}` : `Month ${number}`, date.getDay()];
+  }],
+  ethiopian: [toDayNumber({ calendar: 'ethiopian', year: 1000, month: 1, day: 1 }), toDayNumber({ calendar: 'ethiopian', year: 2991, month: 13, day: 5 }), ({ year, month, day }) => {
+    const parts = Object.fromEntries(ethiopic.formatToParts(Date.UTC(year, month - 1, day)).map(({ type, value }) => [type, Number(value)]));
+    return [parts.year, parts.month, parts.day];
   }],
   nepali: [day(1944, 4, 13), day(2034, 4, 13), ({ year, month, day }) => {
     const date = bikramSambat.toBik(`${year}-${pad(month)}-${pad(day)}`);

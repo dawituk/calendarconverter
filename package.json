@@ -1,7 +1,7 @@
 {
   "name": "calendarconverter",
   "version": "1.0.0",
-  "description": "Convert dates between the Gregorian, Hijri (Umm al-Qura), Hebrew, Chinese, Nepali and Julian calendars. No dependencies.",
+  "description": "Convert dates between the Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese, Nepali and Julian calendars. No dependencies.",
   "type": "module",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
@@ -14,7 +14,7 @@
     "verify": "node scripts/verify.js",
     "dataset": "node scripts/build-dataset.js"
   },
-  "keywords": ["calendar", "date-conversion", "hijri", "umm-al-qura", "hebrew-calendar", "chinese-calendar", "lunar-calendar", "bikram-sambat", "nepali-date", "julian-calendar"],
+  "keywords": ["calendar", "date-conversion", "hijri", "umm-al-qura", "hebrew-calendar", "ethiopian-calendar", "chinese-calendar", "lunar-calendar", "bikram-sambat", "nepali-date", "julian-calendar"],
   "homepage": "https://www.calendarconverter.net/",
   "repository": { "type": "git", "url": "git+https://github.com/dawituk/calendarconverter.git" },
   "bugs": { "url": "https://github.com/dawituk/calendarconverter/issues" },

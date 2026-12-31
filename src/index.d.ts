@@ -1,4 +1,4 @@
-export type Calendar = 'gregorian' | 'julian' | 'hijri' | 'hebrew' | 'nepali' | 'chinese';
+export type Calendar = 'gregorian' | 'julian' | 'hijri' | 'hebrew' | 'ethiopian' | 'nepali' | 'chinese';
 
 export interface DateInput {
   calendar: Calendar;
