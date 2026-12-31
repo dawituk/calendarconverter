@@ -83,7 +83,7 @@ Found a wrong date? Please open an issue with the date, the answer you expected 
 Made by [Dawit](https://dawit.co.uk), a web developer in London.
 
 - [CalendarConverter.net](https://www.calendarconverter.net/) converts Gregorian, Hijri, Hebrew, Chinese, Nepali and Julian dates online.
-- If you only have one Ethiopian date to check, you can [convert it in your browser](https://www.ethiopiancalendar.net/converter).
+- For reference, [EthiopianCalendar.net](https://www.ethiopiancalendar.net/) is an example of a site using the same dataset for [Ethiopian date conversions](https://www.ethiopiancalendar.net/converter).
 
 ## Licence
 
