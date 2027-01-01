@@ -20,7 +20,7 @@ configs:
 
 # Calendar date conversion dataset, 1924 to 2077
 
-The same day in seven calendars: Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese lunar, Nepali (Bikram Sambat) and Julian. There are 55,991 rows, one for each day from 1 August 1924 to 16 November 2077.
+The same day in calendars used around the world, including Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese lunar, Nepali (Bikram Sambat) and Julian. There are 55,991 rows, one for each day from 1 August 1924 to 16 November 2077.
 
 **Useful for** testing date libraries, checking whether language models convert dates correctly, and matching dates in multilingual documents.
 
