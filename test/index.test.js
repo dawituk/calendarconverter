@@ -48,6 +48,31 @@ test('Ethiopian dates', () => {
   assert.throws(() => toDayNumber({ calendar: 'ethiopian', year: 2016, month: 13, day: 6 }), RangeError);
 });
 
+// Weekdays as printed in Nepal Supreme Court law reports, https://nkp.gov.np/full_detail/2409 and others
+test('Nepali dates in Baishakh, Jestha and Ashadh 2062', () => {
+  const rows = [
+    [g(2005, 5, 13), '30 Baishakh 2062', 'Friday'],
+    [g(2005, 5, 14), '31 Baishakh 2062', 'Saturday'],
+    [g(2005, 5, 15), '1 Jestha 2062', 'Sunday'],
+    [g(2005, 5, 20), '6 Jestha 2062', 'Friday'],
+    [g(2005, 6, 6), '23 Jestha 2062', 'Monday'],
+    [g(2005, 6, 7), '24 Jestha 2062', 'Tuesday'],
+    [g(2005, 6, 8), '25 Jestha 2062', 'Wednesday'],
+    [g(2005, 6, 9), '26 Jestha 2062', 'Thursday'],
+    [g(2005, 6, 10), '27 Jestha 2062', 'Friday'],
+    [g(2005, 6, 14), '31 Jestha 2062', 'Tuesday'],
+    [g(2005, 6, 15), '1 Ashadh 2062', 'Wednesday'],
+  ];
+  for (const [date, expected, dayName] of rows) {
+    const nepali = convert(date, 'nepali');
+    assert.equal(text(nepali), expected);
+    assert.equal(toDayNumber(nepali), toDayNumber(date));
+    assert.equal(weekday(toDayNumber(nepali)), dayName);
+  }
+  assert.throws(() => toDayNumber({ calendar: 'nepali', year: 2062, month: 2, day: 32 }), RangeError);
+  assert.deepEqual(monthsInYear('nepali', 2062).map((month) => month.days), [31, 31, 31, 32, 31, 31, 29, 30, 29, 30, 29, 31]);
+});
+
 test('month names and leap months', () => {
   assert.equal(text(convert({ calendar: 'hijri', year: 1448, month: 'Ramadan', day: 1 }, 'gregorian')), '8 February 2027');
   const regular = toDayNumber({ calendar: 'chinese', year: 2033, month: 11, day: 1 });
