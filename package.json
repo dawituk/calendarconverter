@@ -1,24 +1,52 @@
 {
   "name": "@dawituk/calendarconverter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Convert dates between the Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese, Nepali and Julian calendars. No dependencies.",
   "type": "module",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
-  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
-  "files": ["src"],
-  "publishConfig": { "access": "public" },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test test/index.test.js",
     "verify": "node scripts/verify.js",
     "dataset": "node scripts/build-dataset.js"
   },
-  "keywords": ["calendar", "date-conversion", "hijri", "umm-al-qura", "hebrew-calendar", "ethiopian-calendar", "chinese-calendar", "lunar-calendar", "bikram-sambat", "nepali-date", "julian-calendar"],
+  "keywords": [
+    "calendar",
+    "date-conversion",
+    "hijri",
+    "umm-al-qura",
+    "hebrew-calendar",
+    "ethiopian-calendar",
+    "chinese-calendar",
+    "lunar-calendar",
+    "bikram-sambat",
+    "nepali-date",
+    "julian-calendar"
+  ],
   "homepage": "https://www.calendarconverter.net/",
-  "repository": { "type": "git", "url": "git+https://github.com/dawituk/calendarconverter.git" },
-  "bugs": { "url": "https://github.com/dawituk/calendarconverter/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dawituk/calendarconverter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dawituk/calendarconverter/issues"
+  },
   "license": "MIT",
   "author": "Dawit (https://dawit.co.uk)",
   "devDependencies": {
