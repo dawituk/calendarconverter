@@ -2,7 +2,7 @@
 
 Convert dates between seven calendars in JavaScript: Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
 
-This is the date engine behind [CalendarConverter.net](https://www.calendarconverter.net/), rewritten to be easy to read, with the Ethiopian calendar added.
+This is the date engine behind CalendarConverter.net, rewritten to be easy to read, with the Ethiopian calendar added.
 
 ## Install
 
@@ -82,7 +82,7 @@ Found a wrong date? Please open an issue with the date, the answer you expected 
 
 Made by [Dawit](https://dawit.co.uk), a web developer in London.
 
-- [CalendarConverter.net](https://www.calendarconverter.net/) converts Gregorian, Hijri, Hebrew, Chinese, Nepali and Julian dates online.
+- CalendarConverter.net converts Gregorian, Hijri, Hebrew, Chinese, Nepali and Julian dates online.
 - For reference, [EthiopianCalendar.net](https://www.ethiopiancalendar.net/) is an example of a site using the same dataset for [Ethiopian date conversions](https://www.ethiopiancalendar.net/converter).
 
 ## Licence
