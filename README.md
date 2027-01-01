@@ -59,7 +59,9 @@ An impossible date, such as 30 February, throws a `RangeError`. If the date is r
 | Ethiopian | ICU, through JavaScript's `Intl` | 727,577 | 0 |
 | Chinese | lunar-javascript | 55,991 | 0 |
 | Chinese | Hong Kong Observatory tables | 56,214 | 30 |
-| Nepali | bikram-sambat | 32,873 | 0 |
+| Nepali | bikram-sambat | 32,873 | 32 |
+
+The 32 Nepali differences are the days from 14 May to 14 June 2005. We follow the dates printed in Nepal Supreme Court judgments, such as [2305](https://nkp.gov.np/full_detail/2305) and [2409](https://nkp.gov.np/full_detail/2409).
 
 `npm run verify` repeats the Hebrew, Ethiopian, Chinese and Nepali library checks.
 

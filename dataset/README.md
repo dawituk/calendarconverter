@@ -49,7 +49,9 @@ The same day in calendars used around the world, including Gregorian, Hijri (Umm
 | Ethiopian | ICU, through JavaScript's `Intl` | 55,991 | 0 |
 | Chinese | lunar-javascript | 55,991 | 0 |
 | Chinese | Hong Kong Observatory tables, 1924 to 2077 | 56,214 | 30 |
-| Nepali | bikram-sambat | 32,873 | 0 |
+| Nepali | bikram-sambat | 32,873 | 32 |
+
+The 32 Nepali differences are the days from 14 May to 14 June 2005. We follow the dates printed in Nepal Supreme Court judgments, such as [2305](https://nkp.gov.np/full_detail/2305) and [2409](https://nkp.gov.np/full_detail/2409).
 
 ## Limits
 
