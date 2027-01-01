@@ -1,6 +1,6 @@
 # Calendar Converter
 
-Convert dates between seven calendars in JavaScript: Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
+Convert dates between calendars used around the world in JavaScript, including Gregorian, Hijri (Umm al-Qura), Hebrew, Ethiopian, Chinese lunar, Nepali (Bikram Sambat) and Julian. No dependencies.
 
 This is the date engine behind CalendarConverter.net, rewritten to be easy to read, with the Ethiopian calendar added.
 
