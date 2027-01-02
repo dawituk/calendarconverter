@@ -73,6 +73,6 @@ Made by [Dawit](https://dawit.co.uk), a web developer in London.
 
 ## Cite
 
-> CalendarConverter.net (2026). *Calendar date conversion dataset: Gregorian, Hijri, Hebrew, Ethiopian, Chinese, Nepali and Julian, 1924 to 2077* (Version 1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25840260
+> CalendarConverter.net (2027). *Calendar date conversion dataset: Gregorian, Hijri, Hebrew, Ethiopian, Chinese, Nepali and Julian, 1924 to 2077* (Version 1.1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25840260
 
 Licence: CC BY 4.0.
